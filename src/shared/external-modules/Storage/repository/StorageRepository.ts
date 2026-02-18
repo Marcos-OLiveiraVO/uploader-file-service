@@ -7,9 +7,9 @@ export class StorageRepository implements IStorageRepository {
   async uploadFile(data: StorageInput): Promise<void> {
     const params: PutObjectCommandInput = {
       Bucket: data.bucketName,
-      Key: data.data.originalname,
-      Body: data.data.buffer,
-      ContentType: data.data.mimetype,
+      Key: data.file.originalname,
+      Body: data.file.buffer,
+      ContentType: data.file.mimetype,
     };
 
     await this.client.send(new PutObjectCommand(params));

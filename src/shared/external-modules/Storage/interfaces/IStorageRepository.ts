@@ -4,5 +4,5 @@ export abstract class IStorageRepository {
 
 export interface StorageInput {
   bucketName: string;
-  data: Express.Multer.File;
+  file: Express.Multer.File;
 }
